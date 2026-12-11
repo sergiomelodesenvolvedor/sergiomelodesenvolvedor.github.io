@@ -1,188 +1,597 @@
-<!DOCTYPE html>
-<html lang="pt">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sérgio Melo - Desenvolvedor</title>
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Grape+Nuts&family=Rubik+Burned&family=Agbalumo&family=Bebas+Neue&family=Honk&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263f91">
+  <meta name="description" content="Assistência Técnica Globotec desde 2001. Consertos de TVs, aparelhos de som e caixas ativas em Carapicuíba. Retiramos e entregamos.">
+  <title>Globotec | Assistência Técnica em Carapicuíba</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #263f91;
+      --blue-deep: #182b68;
+      --yellow: #f3e64b;
+      --aqua: #c6e8e4;
+      --paper: #f6f7f3;
+      --ink: #17213a;
+      --muted: #64708a;
+      --white: #fff;
+      --radius: 22px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      background: var(--blue-deep);
+      color: var(--white);
+      font-size: .9rem;
+    }
+    .topbar-inner {
+      min-height: 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .topbar a { text-decoration: none; }
+    .topbar .site-url { color: var(--yellow); font-weight: 800; letter-spacing: .12em; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--blue);
+      isolation: isolate;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 580px;
+      height: 580px;
+      right: -170px;
+      top: -240px;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 54px rgb(255 255 255 / 4%), 0 0 0 108px rgb(255 255 255 / 3%);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 22px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: .04em;
+    }
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      color: var(--blue);
+      background: var(--yellow);
+      border-radius: 12px;
+      font-size: 1.15rem;
+    }
+    .nav-link {
+      color: var(--white);
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 700;
+    }
+    .nav-link:hover, .topbar a:hover { text-decoration: underline; }
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 50px;
+      padding-block: 54px 84px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--yellow);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(2.8rem, 5.2vw, 6rem);
+      line-height: .87;
+      letter-spacing: -.065em;
+    }
+    .hero-intro {
+      max-width: 590px;
+      margin: 25px 0 0;
+      color: rgb(255 255 255 / 85%);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 19px;
+      border: 2px solid transparent;
+      border-radius: 9px;
+      background: var(--yellow);
+      color: var(--blue-deep);
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #fff47a; }
+    .button-outline {
+      border-color: rgb(255 255 255 / 45%);
+      background: transparent;
+      color: var(--white);
+    }
+    .button-outline:hover { background: rgb(255 255 255 / 10%); }
+    .hero-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+    }
+    .equipment-image {
+      display: block;
+      width: min(100%, 440px);
+      height: auto;
+      border-radius: 14px;
+      transform: rotate(2deg);
+    }
+    .since {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 7px 11px;
+      color: var(--blue-deep);
+      background: var(--yellow);
+      border-radius: 9px;
+      font-weight: 900;
+      box-shadow: 0 12px 25px rgb(0 0 0 / 15%);
+    }
+    .since strong { margin-left: 4px; font-size: .95rem; }
+
+    .service-ribbon {
+      position: relative;
+      margin-top: -26px;
+      padding: 17px 20px;
+      color: var(--yellow);
+      background: var(--blue-deep);
+      border-radius: 10px;
+      text-align: center;
+      font-size: clamp(1.05rem, 3vw, 1.65rem);
+      font-weight: 900;
+      letter-spacing: .08em;
+      box-shadow: 0 12px 24px rgb(24 43 104 / 16%);
+    }
+    section { padding-block: 78px; }
+    .section-heading { max-width: 650px; margin-bottom: 32px; }
+    .section-heading .eyebrow { color: var(--blue); }
+    #servicos {
+      background:
+        radial-gradient(ellipse at 50% 0, rgb(198 232 228 / 48%), transparent 58%),
+        var(--paper);
+    }
+    #servicos .section-heading { margin-inline: auto; text-align: center; }
+    #servicos .section-heading .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 12px;
+      color: var(--blue-deep);
+      background: var(--aqua);
+      border-radius: 999px;
+      font-size: .78rem;
+      letter-spacing: .12em;
+    }
+    #servicos .section-heading p:last-child { font-size: 1.1rem; }
+    h2 {
+      margin: 0;
+      color: var(--blue-deep);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+    .section-heading p:last-child { margin: 14px 0 0; color: var(--muted); }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 1000px;
+      margin-inline: auto;
+      gap: 22px;
+    }
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 390px;
+      padding: 0 0 24px;
+      background: var(--white);
+      border: 1px solid #e1e8e8;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgb(24 43 104 / 7%);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 38px rgb(24 43 104 / 15%);
+    }
+    .service-image {
+      display: block;
+      width: 100%;
+      height: 190px;
+      margin-inline: auto;
+      object-fit: contain;
+      object-position: center;
+      background: #eaf3f2;
+    }
+    .service-card-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px 23px 0;
+    }
+    .service-label {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .service-card h3 { margin: 0 0 8px; color: #17213a; font-size: 1.3rem; }
+    .service-card p { margin: 0; color: #17213a ; line-height: 1.6; }
+    .service-card-content > p:not(.service-label) { font-size: 1.2rem; }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .service-link::after { content: "→"; transition: transform .18s ease; }
+    .service-link:hover { text-decoration: underline; }
+    .service-link:hover::after { transform: translateX(4px); }
+    .service-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    #brands-title{text-align: center;}
+    .brands {
+      background: var(--aqua);
+    }
+    .brands-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; align-items: center; justify-content: center; }
+    .brands-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    @media (min-width: 761px) {
+      .brands-inner {
+        max-width: 900px;
+        margin-inline: auto;
+      }
+      .brands-inner .section-heading {
+        width: 100%;
+        margin: 0;
+      }
+      .brands-image {
+        max-width: 400px;
+        justify-self: center;
+      }
+    }
+
+    .pickup {
+      padding: 0 0 78px;
+      background: var(--aqua);
+    }
+    .pickup-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 30px 34px;
+      color: var(--blue-deep);
+      background: var(--white);
+      border-radius: var(--radius);
+    }
+    .pickup-box h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+    .pickup-box p { margin: 8px 0 0; color: var(--muted); }
+    .pickup-box > div { width: 100%; text-align: center; }
+    .pickup-box .pickup-subheading {
+      margin: 12px 0 0;
+      color: var(--blue-deep);
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .pickup-action { margin-top: 16px; }
+    .pickup-note { font-size: .85rem; }
+
+    .contact { color: var(--white); background: var(--blue); }
+    .contact h2 { color: var(--white); }
+    .contact .section-heading .eyebrow { color: var(--yellow); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-card {
+      padding: 24px;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 16px;
+      background: rgb(255 255 255 / 7%);
+    }
+    .contact-card h3 { margin: 0 0 10px; color: var(--yellow); font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-card p, .contact-card a { margin: 0; color: var(--white); font-size: 1.1rem; text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+    .contact-card p + p { margin-top: 8px; }
+    .address { grid-column: 1 / -1; }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .scroll-reveal.is-visible,
+    .scroll-reveal:focus-within {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .service-card:nth-child(2) { transition-delay: .1s; }
+    .service-card:nth-child(3) { transition-delay: .2s; }
+    .whatsapp-float {
+      position: fixed;
+      z-index: 10;
+      right: 22px;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      color: var(--white);
+      background: #25d366;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      box-shadow: 0 5px 18px rgb(0 0 0 / 25%);
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgb(0 0 0 / 30%);
+    }
+    .whatsapp-float:focus-visible {
+      outline: 3px solid var(--blue-deep);
+      outline-offset: 3px;
+    }
+    .whatsapp-float svg { width: 31px; height: 31px; }
+    footer {
+      padding: 22px 0;
+      color: rgb(255 255 255 / 72%);
+      background: var(--blue-deep);
+      font-size: .82rem;
+      text-align: center;
+    }
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .hero-content { grid-template-columns: 1fr; gap: 18px; padding-block: 42px 64px; }
+      .hero-art { min-height: 250px; margin-top: 12px; }
+      .equipment-image { width: min(90%, 440px); }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card { min-height: auto; }
+      .service-image { height: 160px; }
+      .service-card-content { padding-inline: 18px; }
+      .brands-inner { grid-template-columns: 1fr; gap: 28px; }
+      .pickup-box { align-items: flex-start; flex-direction: column; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .address { grid-column: auto; }
+      section { padding-block: 60px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .topbar-inner { justify-content: center; min-height: 38px; font-size: .78rem; }
+      .topbar-inner span:last-child { display: none; }
+      .nav { justify-content: center; padding-block: 16px; }
+      .hero-content > div:first-child { text-align: center; }
+      .hero-content h1 { margin-inline: auto; }
+      .hero-intro { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .nav-link { font-size: .85rem; }
+      .hero-content { padding-top: 34px; }
+      .hero-art { min-height: 205px; }
+      .equipment-image { width: 88%; }
+      .service-grid { grid-template-columns: 1fr; }
+      .pickup-box { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .scroll-reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
-
 <body>
-  <!-- Tela de carregamento -->
-  <div id="loading-screen" class="loading-screen">
-    <div class="logo-container">
-      <object type="image/svg+xml" data="assets/logo-light.svg" class="logo-animation"></object>
+
+  <header class="hero">
+    <div class="wrap">
+      
+      <div class="hero-content">
+        <div>
+          <div class="since">Confiança e experiência<strong>+27 anos</strong></div>
+          <nav class="nav" aria-label="Navegação principal">
+        <a class="logo" href="#" aria-label="Globotec, início">
+          <span>ASSISTÊNCIA TÉCNICA</span>
+        </a>
+        
+      </nav>
+
+          <h1>GLOBOTEC</h1>
+          <p class="hero-intro">Consertos de TV de LED, QLED, OLED, LCD e Plasma, Caixas ativas e Informática.</p>
+          
+        </div>
+        <!--<div class="hero-art">
+          <img
+            class="equipment-image"
+            src="aparelhos5.png"
+            alt="Notebook, caixas de som e televisão: aparelhos atendidos pela Globotec"
+            width="702"
+            height="576"
+          >
+        </div>
+      -->
+      </div>
     </div>
-    <div class="loading-text">Sérgio Melo Desenvolvedor</div>
-    <div class="spinner">
-      <div class="bounce1"></div>
-      <div class="bounce2"></div>
-      <div class="bounce3"></div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="service-ribbon">TV, SOM E INFORMÁTICA</div>
     </div>
-  </div>
 
-  <!-- Conteúdo principal -->
-  <div id="main-content">
-    <!-- Header -->
-    <header class="main-header">
-      <div class="container">
-        <div class="d-flex justify-content-between align-items-center w-100">
-          <a href="#" class="logo-link">
-            <object type="image/svg+xml" data="assets/logo.svg" class="logo"></object>
-          </a>
-
-          <div class="header-center d-flex align-items-center">
-            <nav class="desktop-nav me-3">
-              <a href="#about" class="nav-link">Sobre mim</a>
-              <a href="#projects" class="nav-link">Meus projetos</a>
-              <a href="#contact" class="nav-link">Contate-me</a>
-              <a href="#footer" class="nav-link">Rodapé</a>
-            </nav>
-
-          </div>
-
-          <div class="header-right d-flex align-items-center">
-            <div class="header-socials d-none d-md-flex me-3">
-              <a href="https://wa.me/5511965299326" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
-              <a href="mailto:sergiomelo.desenvolvedor@gmail.com" class="social-link" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+    <section id="servicos">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Assistência especializada</p>
+          <h2>Cuidado técnico para os seus aparelhos.</h2>
+          <p>Especialistas em imagem, som e informática, com atendimento próximo e cuidadoso.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <img class="service-image" src="TV2.webp" alt="Televisor atendido pela Globotec" width="702" height="576" loading="lazy">
+            <div class="service-card-content">
+              <h3>Televisores</h3>
+              <p>Consertos de TVs LED, QLED, OLED, LCD e Plasma.</p>
+              
             </div>
+          </article>
+          <article class="service-card">
+            <img class="service-image" src="caixasativas1.webp" alt="Caixa de som ativa atendida pela Globotec" width="702" height="576" loading="lazy">
+            <div class="service-card-content">
+              <h3>Caixas ativas</h3>
+              <p>Conserto de caixas ativas para você voltar a aproveitar o seu som.</p>
+            </div>
+          </article>
+          <article class="service-card">
+            <img class="service-image" src="note-cpu.webp" alt="Computador atendido pela Globotec" width="800" height="800" loading="lazy">
+            <div class="service-card-content">
+              <h3>Informática</h3>
+              <p>Conserto de computadores e notebooks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <button class="menu-toggle" id="menuToggle">
-              <i class="fas fa-bars"></i>
-            </button>
+    <section class="brands" aria-labelledby="brands-title">
+      <div class="wrap brands-inner">
+        <div class="section-heading">
+          <h2 id="brands-title">Trabalhamos com as marcas que você conhece.</h2>
+        </div>
+        <img
+          class="brands-image"
+          src="logos-melhorada2.webp"
+          alt="Logotipos das marcas LG, Samsung, Buster, Panasonic, Sony, Philco, CCE, Semp Toshiba, AOC, TCL, Philips e JVC"
+          width="1024"
+          height="576"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    </section>
+
+    <section class="pickup">
+      <div class="wrap pickup-box">
+        <div>
+          <h2>Retiramos e entregamos seu equipamento.</h2>
+          <p class="pickup-subheading">Fale conosco para realizar seu atendimento.</p>
+          <div class="pickup-action">
+            <a class="button" href="https://wa.me/5511913374128?text=Ol%C3%A1%21%20Encontrei%20o%20site%20da%20Globotec%20e%20gostaria%20de%20combinar%20o%20atendimento.">CLIQUE AQUI</a>
           </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <!-- Menu móvel -->
-    <div class="mobile-menu" id="mobileMenu">
-      <button class="close-menu" id="closeMenu">
-        <i class="fas fa-times"></i>
-      </button>
-      <ul class="mobile-nav">
-        <li><a href="#about">Sobre mim</a></li>
-        <li><a href="#projects">Meus projetos</a></li>
-        <li><a href="#contact">Contate-me</a></li>
-        <li><a href="#footer">Rodapé</a></li>
-      </ul>
+    <section class="contact" id="contato">
+      <div class="wrap">
+        
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Telefone</h3>
+            <p><a href="tel:+551141673221">(11) 4167-4063</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/5511913374128?text=Ol%C3%A1%21%20Encontrei%20o%20site%20da%20Globotec%20e%20gostaria%20de%20combinar%20o%20atendimento.">(11) 91337-4128</a></p>
+          </div>
+          <div class="contact-card address">
+            <h3>Endereço</h3>
+            <p>Estrada da Cabreúva, Nº 02 — Vila Marcondes</p>
+            <p>Carapicuíba / SP</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Globotec • Assistência Técnica desde 2001 • Carapicuíba / SP</p>
     </div>
+  </footer>
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/5511913374128?text=Ol%C3%A1%21%20Encontrei%20o%20site%20da%20Globotec%20e%20gostaria%20de%20combinar%20o%20atendimento."
+    aria-label="Fale com a Globotec pelo WhatsApp"
+    title="Fale pelo WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M20.1 3.9A11.4 11.4 0 0 0 2.2 17.6L.7 23l5.5-1.4A11.4 11.4 0 0 0 20.1 3.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M8.2 7.3c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4.1 6.4 5.6 3.2 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.4-1.1c-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.2-.4.4-.7.1-.3.1-.5 0-.7l-1.1-2.4Z" fill="currentColor"/>
+    </svg>
+  </a>
+  <script>
+    const revealTargets = document.querySelectorAll(
+      ".service-ribbon, #servicos .section-heading, .service-card, .brands-inner > *, .pickup-box, .contact .section-heading, .contact-card"
+    );
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    <!-- Seção Hero com letras animadas -->
-    <section class="hero-section" id="about">
-      <div class="background-animation">
-        <div class="floating-letters">
-          <object type="image/svg+xml" data="assets/letra-s.svg" class="floating-letter letter-s" aria-hidden="true"></object>
-          <object type="image/svg+xml" data="assets/letra-m.svg" class="floating-letter letter-m" aria-hidden="true"></object>
-          <object type="image/svg+xml" data="assets/letra-d.svg" class="floating-letter letter-d" aria-hidden="true"></object>
-        </div>
-      </div>
-        <img src="./assets/avatar-prof.svg" alt="Avatar minimal com iniciais smd" class="profile-image">
-      <h1 class="hero-title">Sérgio Nogueira</h1>
-      <h2 class="hero-subtitle">Desenvolvedor Web Full Stack</h2>
-      <p class="hero-description">Apaixonado por tecnologia e inovação</p>
-    </section>
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
 
-    <!-- Seção Projetos -->
-    <section class="projects-section" id="projects">
-      <h2 class="section-title">Meus Projetos</h2>
-      
-      <div class="project-category">
-        <h3 class="category-title">Front-End</h3>
-        <p class="category-description">Aqui estão alguns dos meus projetos em Front-End.</p>
-        <div class="project-grid" id="frontend-projects">
-          <!-- Projetos serão inseridos via JavaScript -->
-        </div>
-      </div>
-      
-      <div class="project-category">
-        <h3 class="category-title">Back-End</h3>
-        <p class="category-description">Aqui estão alguns dos meus projetos em Back-End.</p>
-        <div class="project-grid" id="backend-projects">
-          <!-- Projetos serão inseridos via JavaScript -->
-        </div>
-      </div>
-      
-      <div class="project-category">
-        <h3 class="category-title">Inteligência Artificial</h3>
-        <p class="category-description">Projetos com IA e Machine Learning.</p>
-        <div class="project-grid" id="ai-projects">
-          <!-- Projetos serão inseridos via JavaScript -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção Contato -->
-    <section class="contact-section" id="contact">
-      <h2 class="section-title">Envie-me uma mensagem...</h2>
-      <form class="contact-form" id="contactForm">
-        <div class="form-group">
-          <input type="text" class="form-control" id="inputNome" placeholder="Nome Completo" required>
-        </div>
-        <div class="form-group">
-          <input type="email" class="form-control" id="inputEmail" placeholder="E-mail" required>
-        </div>
-        <div class="form-group">
-          <textarea class="form-control" id="text-area-mensagem" placeholder="Digite sua mensagem..." required></textarea>
-        </div>
-        <button type="submit" class="submit-btn" id="buttonEnviarMensagem">Enviar mensagem</button>
-      </form>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer" id="footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-4 footer-section">
-            <object type="image/svg+xml" data="assets/logo-rodape.svg" class="footer-logo"></object>
-            <p class="footer-contact-title">Envie-me uma mensagem:</p>
-            <p class="footer-email"><a href="mailto:sergiomelo.desenvolvedor@gmail.com">sergiomelo.desenvolvedor@gmail.com</a></p>
-            <p class="footer-phone"><a href="https://wa.me/5511965299326" target="_blank" rel="noopener">+55 11 96529-9326</a></p>
-          </div>
-          
-          <div class="col-md-4 footer-section">
-            <h4 class="footer-title">Links Rápidos</h4>
-            <ul class="footer-links">
-              <li><a href="#about">Home</a></li>
-              <li><a href="#about">Sobre mim</a></li>
-              <li><a href="#projects">Meus trabalhos</a></li>
-              <li><a href="#contact">Contato</a></li>
-            </ul>
-          </div>
-          
-          <div class="col-md-4 footer-section">
-            <h4 class="footer-title">Redes Sociais</h4>
-            <ul class="footer-links">
-              <li><a href="https://wa.me/5511965299326" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
-              <li><a href="mailto:sergiomelo.desenvolvedor@gmail.com"><i class="fas fa-envelope"></i> E-mail</a></li>
-            </ul>
-          </div>
-        </div>
-        
-        <div class="footer-divider"></div>
-        
-        <div class="copyright">
-          <p>© Sérgio Melo</p>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
-  <script src="loading.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-    crossorigin="anonymous"></script>
-  <script></script>
-  <script src="indexCarregado.js"></script>
+      revealTargets.forEach((target) => {
+        target.classList.add("scroll-reveal");
+        revealObserver.observe(target);
+      });
+    }
+  </script>
 </body>
 </html>
