@@ -69,7 +69,7 @@
     .nav {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       padding-block: 22px;
     }
     .logo {
@@ -101,11 +101,14 @@
     .nav-link:hover, .topbar a:hover { text-decoration: underline; }
     .hero-content {
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
       align-items: center;
       gap: 50px;
       padding-block: 54px 84px;
+      text-align: center;
     }
+    .hero-content > div:first-child { width: min(100%, 700px); }
     .eyebrow {
       margin: 0 0 12px;
       color: var(--yellow);
@@ -123,7 +126,7 @@
     }
     .hero-intro {
       max-width: 590px;
-      margin: 25px 0 0;
+      margin: 25px auto 0;
       color: rgb(255 255 255 / 85%);
       font-size: clamp(1.05rem, 2vw, 1.25rem);
     }
@@ -164,7 +167,7 @@
     }
     .since {
       display: inline-block;
-      margin-bottom: 16px;
+      margin: 20px 0 16px;
       padding: 7px 11px;
       color: var(--blue-deep);
       background: var(--yellow);
@@ -439,7 +442,6 @@
       
       <div class="hero-content">
         <div>
-          <div class="since">Confiança e experiência<strong>+27 anos</strong></div>
           <nav class="nav" aria-label="Navegação principal">
         <a class="logo" href="#" aria-label="Globotec, início">
           <span>ASSISTÊNCIA TÉCNICA</span>
@@ -448,6 +450,7 @@
       </nav>
 
           <h1>GLOBOTEC</h1>
+          <div class="since">Confiança e experiência<strong>+27 anos</strong></div>
           <p class="hero-intro">Consertos de TV de LED, QLED, OLED, LCD e Plasma, Caixas ativas e Informática.</p>
           
         </div>
@@ -539,7 +542,7 @@
         <div class="contact-grid">
           <div class="contact-card">
             <h3>Telefone</h3>
-            <p><a href="tel:+551141673221">(11) 4167-4063</a></p>
+            <p><a href="tel:+551141674063">(11) 4167-4063</a></p>
           </div>
           <div class="contact-card">
             <h3>WhatsApp</h3>
